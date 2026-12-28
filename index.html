@@ -11,23 +11,57 @@
 <body>
     <main class="game">
         <section class="cover-screen" id="cover-screen" aria-labelledby="cover-title">
-            <h1 id="cover-title">Último <span>Pino</span></h1>
-            <button class="button button-primary cover-button" id="play-button" type="button">Jogar</button>
+            <div class="cover-heading">
+                <p class="eyebrow">JOGO DE ESTRATÉGIA <span aria-hidden="true">-</span> 2 JOGADORES</p>
+                <p class="cover-subtitle">Retira pinos, pensa à frente e evita ficar com o último</p>
+            </div>
+
+            <div class="cover-art" aria-hidden="true">
+                <div class="cover-grid">
+                    <img class="grid-lines-vertical" src="assets/cover-grid.svg" alt="">
+                    <img class="grid-lines-horizontal" src="assets/cover-grid.svg" alt="">
+                </div>
+                <div class="cover-peg-rows">
+                    <img src="assets/cover-row-1.svg" alt="">
+                    <img src="assets/cover-row-2.svg" alt="">
+                    <img src="assets/cover-row-3.svg" alt="">
+                    <img src="assets/cover-row-4.svg" alt="">
+                    <img src="assets/cover-row-5.svg" alt="">
+                    <img src="assets/cover-row-6.svg" alt="">
+                    <img src="assets/cover-row-7.svg" alt="">
+                </div>
+                <h1 id="cover-title">O ÚLTIMO PINO</h1>
+            </div>
+
+            <ol class="cover-instructions">
+                <li>Joga à vez contra outra pessoa ou com o computador</li>
+                <li>Apaga de um a três pinos seguidos da mesma fila</li>
+                <li>Quem apagar o último pino perde</li>
+            </ol>
+
+            <div class="cover-actions">
+                <button class="button button-secondary" id="play-button" type="button">
+                    <span>CONTINUAR</span>
+                </button>
+            </div>
         </section>
 
         <section class="game-card setup-card" id="setup-screen" aria-labelledby="setup-title" hidden>
             <div class="setup-content">
                 <div class="setup-heading">
-                    <p class="eyebrow">ANTES DE COMEÇAR</p>
-                    <h2 id="setup-title">Quem vai jogar?</h2>
-                    <p>Define os jogadores e o desafio para esta partida.</p>
+                    <h2 id="setup-title">Configurações</h2>
                 </div>
                 <form id="setup-form">
-                    <label class="field-label" for="game-mode">Modo de jogo</label>
-                    <select class="text-input difficulty-select" id="game-mode" name="gameMode">
-                        <option value="two-player">2 jogadores</option>
-                        <option value="computer">1 jogador contra o computador</option>
-                    </select>
+                    <div class="field-group">
+                        <label class="field-label" for="game-mode">Modo de jogo</label>
+                        <div class="select-wrap">
+                            <select class="text-input difficulty-select" id="game-mode" name="gameMode">
+                                <option value="two-player">2 jogadores</option>
+                                <option value="computer">1 jogador contra o computador</option>
+                            </select>
+                            <img src="assets/icon-chevron.svg" alt="">
+                        </div>
+                    </div>
 
                     <div class="field-group">
                         <label class="field-label" id="player-one-label" for="player-one">Nome do Jogador 1</label>
@@ -39,76 +73,88 @@
                         <input class="text-input" id="player-two" name="playerTwo" type="text" maxlength="24" placeholder="Ex.: Sam" autocomplete="off" required>
                     </div>
 
-                    <label class="field-label" for="difficulty">Nível</label>
-                    <select class="text-input difficulty-select" id="difficulty" name="difficulty">
-                        <option value="4">4 linhas</option>
-                        <option value="5">5 linhas</option>
-                        <option value="6">6 linhas</option>
-                        <option value="7">7 linhas</option>
-                    </select>
+                    <div class="field-group">
+                        <label class="field-label" for="difficulty">Nível</label>
+                        <div class="select-wrap">
+                            <select class="text-input difficulty-select" id="difficulty" name="difficulty">
+                                <option value="4">4 linhas</option>
+                                <option value="5">5 linhas</option>
+                                <option value="6">6 linhas</option>
+                                <option value="7">7 linhas</option>
+                            </select>
+                            <img src="assets/icon-chevron.svg" alt="">
+                        </div>
+                    </div>
 
-                    <label class="field-label" for="board-shape">Forma</label>
-                    <select class="text-input difficulty-select" id="board-shape" name="boardShape">
-                        <option value="triangle">Triângulo</option>
-                        <option value="square">Quadrado</option>
-                    </select>
+                    <div class="field-group">
+                        <label class="field-label" for="board-shape">Forma</label>
+                        <div class="select-wrap">
+                            <select class="text-input difficulty-select" id="board-shape" name="boardShape">
+                                <option value="triangle">Triângulo</option>
+                                <option value="square">Quadrado</option>
+                            </select>
+                            <img src="assets/icon-chevron.svg" alt="">
+                        </div>
+                    </div>
 
-                    <button class="button button-primary start-button" type="submit">Começar jogo</button>
+                    <button class="button button-secondary start-button" type="submit">
+                        <span>JOGAR</span>
+                    </button>
                 </form>
             </div>
         </section>
 
         <section class="game-card" id="game-screen" aria-label="Tabuleiro do jogo" hidden>
             <div class="game-topline">
+                <span id="difficulty-label"></span>
+                <span id="remaining-count"></span>
+            </div>
+
+            <div class="game-content">
+                <div class="scoreboard" aria-label="Placar de vitórias" aria-live="polite">
+                    <div class="score-entry">
+                        <span class="score-name" id="player-two-score-name"></span>
+                        <strong class="score-count" id="player-two-score">0</strong>
+                    </div>
+                    <div class="score-entry">
+                        <span class="score-name" id="player-one-score-name"></span>
+                        <strong class="score-count" id="player-one-score">0</strong>
+                    </div>
+                </div>
+
                 <div class="turn-indicator" id="turn-indicator" aria-live="polite">
                     <span class="turn-dot" aria-hidden="true"></span>
                     <span id="turn-message"></span>
                 </div>
-                <div class="header-actions">
-                    <button class="text-button" id="setup-button" type="button">Configurar</button>
-                    <button class="text-button" id="restart-button" type="button">↻ <span>Novo jogo</span></button>
+
+                <div class="board-area">
+                    <div class="board-grid" aria-hidden="true">
+                        <img class="grid-lines-vertical" src="assets/cover-grid.svg" alt="">
+                        <img class="grid-lines-horizontal" src="assets/cover-grid.svg" alt="">
+                    </div>
+                    <div class="board" id="board" role="group"></div>
+                </div>
+
+                <div class="move-panel">
+                    <p class="move-hint" id="move-hint" aria-live="polite">Escolhe de um a três pinos seguidos na mesma fila.</p>
+                    <div class="move-actions">
+                        <button class="button button-secondary" id="clear-button" type="button" disabled>Limpar seleção</button>
+                        <button class="button button-primary" id="remove-button" type="button" disabled>Apagar pinos</button>
+                    </div>
                 </div>
             </div>
 
-            <div class="scoreboard" aria-label="Placar de vitórias" aria-live="polite">
-                <div class="score-entry">
-                    <span class="score-name" id="player-one-score-name"></span>
-                    <span class="score-total"><span>vitórias</span><strong class="score-count" id="player-one-score">0</strong></span>
-                </div>
-                <div class="score-entry">
-                    <span class="score-name" id="player-two-score-name"></span>
-                    <span class="score-total"><span>vitórias</span><strong class="score-count" id="player-two-score">0</strong></span>
-                </div>
-            </div>
-
-            <div class="board-area">
-                <div class="board-heading">
-                    <span>O TABULEIRO</span>
-                    <span id="difficulty-label"></span>
-                    <span id="remaining-count"></span>
-                </div>
-                <div class="board" id="board" role="group"></div>
-            </div>
-
-            <div class="move-panel">
-                <p class="move-hint" id="move-hint" aria-live="polite">Escolhe de um a três pinos seguidos na mesma fila.</p>
-                <div class="move-actions">
-                    <button class="button button-secondary" id="clear-button" type="button" disabled>Limpar seleção</button>
-                    <button class="button button-primary" id="remove-button" type="button" disabled>apagar pinos</button>
-                </div>
+            <div class="game-footer">
+                <button class="button button-secondary" id="restart-button" type="button">
+                    <img src="assets/icon-restart.svg" alt="">
+                    <span>NOVO JOGO</span>
+                </button>
+                <button class="button button-secondary" id="setup-button" type="button">
+                    <img src="assets/icon-settings.svg" alt="">
+                    <span>CONFIGURAÇÕES</span>
+                </button>
             </div>
         </section>
-
-        <section class="rules" aria-labelledby="rules-title" hidden>
-            <h2 id="rules-title">Como jogar</h2>
-            <ol>
-                <li>Joga à vez contra outra pessoa ou contra o computador.</li>
-                <li>Em cada jogada, apaga de um a três pinos seguidos da mesma fila.</li>
-                <li>Quem tiver de apagar o último pino perde. O adversário ganha.</li>
-            </ol>
-        </section>
-
-        <footer hidden>Uma jogada de cada vez. Boa sorte!</footer>
     </main>
 
     <div class="sr-only" id="announcer" aria-live="assertive" aria-atomic="true"></div>

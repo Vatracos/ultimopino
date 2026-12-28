@@ -14,8 +14,6 @@ const playButton = document.querySelector("#play-button");
 const coverScreen = document.querySelector("#cover-screen");
 const setupScreen = document.querySelector("#setup-screen");
 const gameScreen = document.querySelector("#game-screen");
-const rulesSection = document.querySelector(".rules");
-const footer = document.querySelector("footer");
 const setupForm = document.querySelector("#setup-form");
 const playerOneInput = document.querySelector("#player-one");
 const playerTwoInput = document.querySelector("#player-two");
@@ -94,7 +92,7 @@ function renderBoard() {
         (total, row) => total + row.filter(Boolean).length,
         0
     );
-    remainingCount.textContent = `${remaining} ${remaining === 1 ? "pino restante" : "pinos restantes"}`;
+    remainingCount.textContent = `${remaining === 1 ? "Resta" : "Restam"} ${remaining} ${remaining === 1 ? "pino" : "pinos"}`;
     removeButton.disabled = selected.length === 0 || gameOver || computerTurn;
     clearButton.disabled = selected.length === 0 || gameOver || computerTurn;
 }
@@ -381,8 +379,8 @@ function startGame(event) {
     difficulty = Number(difficultySelect.value);
     boardShape = boardShapeSelect.value;
     difficultyLabel.textContent = boardShape === "square"
-        ? `${difficulty} × ${difficulty} · quadrado`
-        : `${difficulty} linhas · triângulo`;
+        ? `${difficulty} × ${difficulty} · Quadrado`
+        : `${difficulty} Linhas - Triângulo`;
     setupScreen.hidden = true;
     gameScreen.hidden = false;
     restartGame();
@@ -400,8 +398,6 @@ function showSetup() {
 function openSetup() {
     coverScreen.hidden = true;
     setupScreen.hidden = false;
-    rulesSection.hidden = false;
-    footer.hidden = false;
     playerOneInput.focus();
 }
 
