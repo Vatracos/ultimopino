@@ -318,9 +318,63 @@ h1 {
     cursor: pointer;
 }
 
+.difficulty-select:focus {
+    border-color: var(--line);
+}
+
+.difficulty-select:focus-visible {
+    outline: 1px solid #898989;
+    outline-offset: 1px;
+}
+
 .difficulty-select option {
     background: #222;
     color: #fff;
+}
+
+@supports (appearance: base-select) {
+    .difficulty-select {
+        -webkit-appearance: base-select;
+        appearance: base-select;
+        display: flex;
+        align-items: center;
+    }
+
+    .difficulty-select::picker(select) {
+        appearance: base-select;
+        padding: 4px;
+        border: 1px solid var(--line);
+        border-radius: 4px;
+        background: #222;
+        box-shadow: 0 6px 16px #0008;
+        color: #fff;
+    }
+
+    .difficulty-select::picker-icon {
+        display: none;
+    }
+
+    .difficulty-select option {
+        display: flex;
+        min-height: 40px;
+        align-items: center;
+        padding: 8px 12px;
+        border-radius: 2px;
+        background: #222;
+        color: #fff;
+    }
+
+    .difficulty-select option:checked {
+        background: #3a3a3a;
+    }
+
+    .difficulty-select option:hover {
+        background: #444;
+    }
+
+    .difficulty-select option::checkmark {
+        display: none;
+    }
 }
 
 .start-button {
