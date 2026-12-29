@@ -347,7 +347,7 @@ function restartGame() {
         Array(boardShape === "square" ? difficulty : index + 1).fill(true)
     );
     selected = [];
-    currentPlayer = gameMode === "computer" && Math.random() < 0.5 ? 1 : 0;
+    currentPlayer = gameMode === "two-player" && Math.random() < 0.5 ? 1 : 0;
     gameOver = false;
     turnMessage.textContent = `Vez de ${playerNames[currentPlayer]}`;
     turnIndicator.classList.remove("is-over");
