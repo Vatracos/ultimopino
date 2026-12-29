@@ -92,7 +92,7 @@ function renderBoard() {
         (total, row) => total + row.filter(Boolean).length,
         0
     );
-    remainingCount.textContent = `${remaining === 1 ? "Resta" : "Restam"} ${remaining} ${remaining === 1 ? "pino" : "pinos"}`;
+    remainingCount.textContent = `${remaining === 1 ? "Resta" : "Restam"} ${remaining} ${remaining === 1 ? "Pino" : "Pinos"}`;
     removeButton.disabled = selected.length === 0 || gameOver || computerTurn;
     clearButton.disabled = selected.length === 0 || gameOver || computerTurn;
 }
@@ -378,9 +378,7 @@ function startGame(event) {
     updateScoreboard();
     difficulty = Number(difficultySelect.value);
     boardShape = boardShapeSelect.value;
-    difficultyLabel.textContent = boardShape === "square"
-        ? `${difficulty} × ${difficulty} · Quadrado`
-        : `${difficulty} Linhas - Triângulo`;
+    difficultyLabel.textContent = "O ÚLTIMO PINO";
     setupScreen.hidden = true;
     gameScreen.hidden = false;
     restartGame();
