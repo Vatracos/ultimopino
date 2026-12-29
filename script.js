@@ -107,27 +107,27 @@ function selectPeg(rowIndex, pegIndex) {
             (peg) => !(peg.row === rowIndex && peg.index === pegIndex)
         );
         if (!hasContiguousIndexes(remainingSelection.map((peg) => peg.index))) {
-            moveHint.textContent = "A seleção tem de continuar seguida. Limpa-a para escolher outros pinos.";
+            moveHint.textContent = "A seleção tem de continuar seguida. Limpa-a para escolher outros pinos";
             moveHint.classList.add("is-error");
             return;
         }
         selected = remainingSelection;
         moveHint.textContent = selected.length
-            ? "Pinos selecionados. Escolhe até três pinos seguidos."
-            : "Escolhe de um a três pinos seguidos na mesma fila.";
+            ? "Pinos selecionados. Escolhe até três pinos seguidos"
+            : "Apaga de um a três pinos seguidos na mesma linha horizontal";
         moveHint.classList.remove("is-error");
         renderBoard();
         return;
     }
 
     if (selected.length && selected[0].row !== rowIndex) {
-        moveHint.textContent = "Só podes escolher pinos da mesma fila. Limpa a seleção para mudar.";
+        moveHint.textContent = "Só podes escolher pinos da mesma linha horizontal. Limpa a seleção para mudar";
         moveHint.classList.add("is-error");
         return;
     }
 
     if (selected.length >= MAX_PEGS_PER_MOVE) {
-        moveHint.textContent = "Só podes apagar até três pinos por jogada.";
+        moveHint.textContent = "Só podes apagar até três pinos por jogada";
         moveHint.classList.add("is-error");
         return;
     }
@@ -136,13 +136,13 @@ function selectPeg(rowIndex, pegIndex) {
     const proposedIndexes = [...selectedIndexes, pegIndex].sort((a, b) => a - b);
 
     if (!hasContiguousIndexes(proposedIndexes)) {
-        moveHint.textContent = "Os pinos têm de estar seguidos. Escolhe um pino ao lado da seleção.";
+        moveHint.textContent = "Os pinos têm de estar seguidos. Escolhe um pino ao lado da seleção";
         moveHint.classList.add("is-error");
         return;
     }
 
     selected.push({ row: rowIndex, index: pegIndex });
-    moveHint.textContent = `${selected.length} ${selected.length === 1 ? "pino selecionado" : "pinos selecionados"} — confirma a jogada.`;
+    moveHint.textContent = `${selected.length} ${selected.length === 1 ? "pino selecionado" : "pinos selecionados"} — confirma a jogada`;
     moveHint.classList.remove("is-error", "is-result");
     renderBoard();
 }
@@ -156,7 +156,7 @@ function hasContiguousIndexes(indexes) {
 
 function clearSelection() {
     selected = [];
-    moveHint.textContent = "Escolhe de um a três pinos seguidos na mesma fila.";
+    moveHint.textContent = "Apaga de um a três pinos seguidos na mesma linha horizontal";
     moveHint.classList.remove("is-error", "is-result");
     renderBoard();
 }
@@ -192,7 +192,7 @@ function applyMove(move) {
     } else {
         currentPlayer = 1 - currentPlayer;
         turnMessage.textContent = `Vez de ${playerNames[currentPlayer]}`;
-        moveHint.textContent = "Escolhe de um a três pinos seguidos na mesma fila.";
+        moveHint.textContent = "Apaga de um a três pinos seguidos na mesma linha horizontal";
         announcer.textContent = `Jogada concluída. Vez de ${playerNames[currentPlayer]}. ${remaining} pinos restantes.`;
     }
 
@@ -319,7 +319,7 @@ function findComputerMove() {
         }
     }
 
-    if (!fallbackMove) throw new Error("O computador não encontrou uma jogada válida.");
+    if (!fallbackMove) throw new Error("O computador não encontrou uma jogada válida");
     return fallbackMove;
 }
 
@@ -351,7 +351,7 @@ function restartGame() {
     gameOver = false;
     turnMessage.textContent = `Vez de ${playerNames[currentPlayer]}`;
     turnIndicator.classList.remove("is-over");
-    moveHint.textContent = "Escolhe de um a três pinos seguidos na mesma fila.";
+    moveHint.textContent = "Apaga de um a três pinos seguidos na mesma linha horizontal";
     moveHint.classList.remove("is-error", "is-result");
     announcer.textContent = `Novo jogo. Vez de ${playerNames[currentPlayer]}.`;
     renderBoard();
@@ -367,9 +367,9 @@ function startGame(event) {
     gameMode = gameModeSelect.value;
     const playerOne = playerOneInput.value.trim();
     const playerTwo = playerTwoInput.value.trim();
-    playerOneInput.setCustomValidity(playerOne ? "" : "Introduz o nome do Jogador 1.");
+    playerOneInput.setCustomValidity(playerOne ? "" : "Introduz o nome do Jogador 1");
     playerTwoInput.setCustomValidity(
-        gameMode === "two-player" && !playerTwo ? "Introduz o nome do Jogador 2." : ""
+        gameMode === "two-player" && !playerTwo ? "Introduz o nome do Jogador 2" : ""
     );
     if (!setupForm.reportValidity()) return;
 
